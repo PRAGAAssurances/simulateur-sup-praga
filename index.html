@@ -410,6 +410,16 @@ function fmt(n) {
 function daysInYear(y) { return ((y%4===0&&y%100!==0)||y%400===0)?366:365; }
 function daysBetween(d1,d2) { return Math.round((d2-d1)/86400000); }
 
+// Liste des années de naissance, de la plus récente (année en cours) à 1920
+function yearOptions(selected) {
+  const max = new Date().getFullYear();
+  let html = `<option value=""${selected?'':' selected'} disabled>Choisir…</option>`;
+  for (let y = max; y >= 1920; y--) {
+    html += `<option value="${y}"${String(y)===String(selected)?' selected':''}>${y}</option>`;
+  }
+  return html;
+}
+
 function renderBenefs() {
   const c = document.getElementById('beneficiaires');
   c.innerHTML = '';
@@ -420,7 +430,7 @@ function renderBenefs() {
       <select onchange="updBenef(${b.id},'qualite',this.value)">
         ${QUALITES.map(q=>`<option value="${q}"${q===b.qualite?' selected':''}>${q}</option>`).join('')}
       </select>
-      <input type="number" min="1920" max="2025" placeholder="ex : 1975" value="${b.annee||''}" oninput="updBenef(${b.id},'annee',this.value)">
+      <select onchange="updBenef(${b.id},'annee',this.value)">${yearOptions(b.annee)}</select>
       <button class="btn-rm" onclick="rmBenef(${b.id})" title="Supprimer">
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>`;
