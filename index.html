@@ -185,6 +185,11 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
   .print-header .ph-sub { font-size:11px; color:var(--n500); margin-top:2px; letter-spacing:0.08em; text-transform:uppercase; }
   .print-header .ph-title { font-size:15px; font-weight:600; color:var(--n700); margin-top:1rem; }
   .print-header .ph-date { font-size:12px; color:var(--n500); margin-top:3px; }
+  .mention-nc { font-size:0.75rem; font-style:italic; color:var(--n500); margin-top:0.6rem; line-height:1.5; }
+  .ph-recap { margin-top:12px; padding:10px 12px; border:1px solid var(--n300); border-radius:6px; font-size:11.5px; color:var(--n700); line-height:1.6; }
+  .ph-recap strong { color:var(--n900); font-weight:600; }
+  .ph-recap ul { margin:2px 0 0 18px; padding:0; }
+  @media print { .mention-nc { font-size:10.5px; } }
   .print-footer-note { display:none; font-size:10px; color:var(--n500); margin-top:2rem; padding-top:1rem; border-top:1px solid var(--n300); line-height:1.6; }
   @media print { .print-footer-note { display:block !important; } }
 
@@ -314,6 +319,7 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
       <div class="ph-sub">Association loi 1901</div>
       <div class="ph-title">Simulation de cotisations — SUP PRAGA</div>
       <div class="ph-date" id="printDate"></div>
+      <div class="ph-recap" id="printRecap"></div>
     </div>
 
     <div class="card-title">
@@ -342,6 +348,7 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
     </div>
 
     <p class="result-note" id="resultNote"></p>
+    <p class="mention-nc" id="mentionNC">Simulation indicative et non contractuelle, établie à partir des informations saisies.</p>
 
     <div class="print-footer-note">
       Simulation établie le <span id="printDateFooter"></span> — Tarifs TTC en euros par bénéficiaire.<br>
@@ -613,8 +620,20 @@ if (isProrata) {
     : `* Cotisations TTC annuelles en euros par bénéficiaire — tarifs ${annee}. Ces cotisations s'ajoutent aux cotisations de la formule PRAGA 100 %. Le choix du niveau de garantie entraîne le même choix pour l'ensemble des bénéficiaires rattachés.`;
 
   const now = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+  majRecap(dateEffet);
   document.getElementById('printDate').textContent = `Simulation réalisée le ${now}`;
   document.getElementById('printDateFooter').textContent = now;
+}
+
+function majRecap(dateEffet) {
+  const a = dateEffet.getFullYear();
+  const lignes = benefs.filter(b => b.annee).map(b => {
+    const age = a - parseInt(b.annee, 10);
+    return `<li>${b.qualite} — né(e) en ${b.annee} (${age} an${age > 1 ? 's' : ''} en ${a})</li>`;
+  }).join('');
+  document.getElementById('printRecap').innerHTML =
+    `<div><strong>Date d'effet :</strong> ${dateEffet.toLocaleDateString('fr-FR')}</div>` +
+    `<div><strong>Composition du foyer :</strong></div><ul>${lignes}</ul>`;
 }
 
 function telechargerSimulation() {
