@@ -291,7 +291,7 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
     <div class="print-header">
       <div class="ph-logo">PRAGA Assurances</div>
       <div class="ph-sub">Association loi 1901</div>
-      <div class="ph-title">Simulation de cotisations — SUP PRAGA</div>
+      <div class="ph-title">Simulation de cotisations SUP-PRAGA</div>
       <div class="ph-date" id="printDate"></div>
       <div class="ph-recap" id="printRecap"></div>
     </div>
@@ -325,9 +325,9 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
     <p class="mention-nc" id="mentionNC">Simulation indicative et non contractuelle, établie à partir des informations saisies.</p>
 
     <div class="print-footer-note">
-      Simulation établie le <span id="printDateFooter"></span> — Tarifs TTC en euros par bénéficiaire.<br>
+      Simulation établie le <span id="printDateFooter"></span>. Tarifs TTC en euros par bénéficiaire.<br>
       Ces cotisations s'ajoutent aux cotisations de la formule PRAGA 100 %. Sous réserve de modification.<br>
-      PRAGA Assurances — Association loi 1901 — praga-assurances.fr
+      PRAGA Assurances · Association loi 1901 · praga-assurances.fr
     </div>
 
     <!-- BOUTONS D'ACTION -->
@@ -363,9 +363,9 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
 
 <footer class="site-footer">
   <p>
-    PRAGA Assurances — Association loi 1901<br>
+    PRAGA Assurances · Association loi 1901<br>
     Les cotisations SUP PRAGA s'ajoutent aux cotisations de la formule PRAGA 100 %.<br>
-    Tarifs TTC en euros par bénéficiaire — sous réserve de modification.
+    Tarifs TTC en euros par bénéficiaire, sous réserve de modification.
   </p>
 </footer>
 
@@ -561,7 +561,7 @@ if (isProrata) {
     const tr = document.createElement('div'); tr.className = 'rg-row'; tr.setAttribute('role','row');
     const ann200cell = isProrata && a200!==null ? `<div class="td-ann">${fmt(a200)} / an</div>` : '';
     const ann300cell = isProrata && a300!==null ? `<div class="td-ann">${fmt(a300)} / an</div>` : '';
-    const meta = label === `${ageDiff} ans` ? label : `${ageDiff} ans — ${label}`;
+    const meta = label === `${ageDiff} ans` ? label : `${ageDiff} ans (${label})`;
     tr.innerHTML=`
       <div class="rg-ben" role="rowheader"><div class="td-name">${b.qualite}</div><div class="td-meta">${meta}</div></div>
       <div role="cell" class="rg-amt c200">${fmt(c200)}${ann200cell}</div>
@@ -591,7 +591,7 @@ if (isProrata) {
   }
   noteEl.textContent = isProrata
     ? `* Cotisations TTC proratisées au jour près (${joursR}/${joursT} jours). Ces cotisations s'ajoutent aux cotisations de la formule PRAGA 100 %. Le choix du niveau de garantie entraîne le même choix pour l'ensemble des bénéficiaires rattachés.`
-    : `* Cotisations TTC annuelles en euros par bénéficiaire — tarifs ${annee}. Ces cotisations s'ajoutent aux cotisations de la formule PRAGA 100 %. Le choix du niveau de garantie entraîne le même choix pour l'ensemble des bénéficiaires rattachés.`;
+    : `* Cotisations TTC annuelles en euros par bénéficiaire, tarifs ${annee}. Ces cotisations s'ajoutent aux cotisations de la formule PRAGA 100 %. Le choix du niveau de garantie entraîne le même choix pour l'ensemble des bénéficiaires rattachés.`;
 
   const now = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
   majRecap(dateEffet);
@@ -603,7 +603,7 @@ function majRecap(dateEffet) {
   const a = dateEffet.getFullYear();
   const lignes = benefs.filter(b => b.annee).map(b => {
     const age = a - parseInt(b.annee, 10);
-    return `<li>${b.qualite} — né(e) en ${b.annee} (${age} an${age > 1 ? 's' : ''} en ${a})</li>`;
+    return `<li>${b.qualite}, né(e) en ${b.annee} (${age} an${age > 1 ? 's' : ''} en ${a})</li>`;
   }).join('');
   document.getElementById('printRecap').innerHTML =
     `<div><strong>Date d'effet :</strong> ${dateEffet.toLocaleDateString('fr-FR')}</div>` +
