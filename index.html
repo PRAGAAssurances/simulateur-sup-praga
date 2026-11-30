@@ -205,6 +205,57 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
     .benef-cols,.benef-row{grid-template-columns:1fr 110px 46px;}
     .options-row{grid-template-columns:1fr;}
   }
+
+  /* ===== Tableau des cotisations : grille responsive (une colonne par formule) ===== */
+  .rgrid { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(var(--n),minmax(0,1fr)); column-gap:10px; }
+  .rg-body, .rg-row { display:contents; }
+  .rg-headlab { align-self:end; padding:0 4px 12px; font-size:0.7rem; font-weight:700; color:var(--n500); text-transform:uppercase; letter-spacing:0.1em; }
+  .rg-head { border:1.5px solid; border-bottom:none; border-radius:12px 12px 0 0; padding:14px 8px 12px; text-align:center; }
+  .rg-tag { font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
+  .rg-name { font-size:1.05rem; font-weight:700; margin-top:2px; }
+  .rg-ben { padding:14px 4px; border-top:1px solid var(--n100); display:flex; flex-direction:column; justify-content:center; }
+  .rg-amt { padding:14px 6px; text-align:center; border-left:1.5px solid; border-right:1.5px solid; border-top:1px solid; display:flex; flex-direction:column; justify-content:center; font-size:0.975rem; font-weight:700; white-space:nowrap; }
+  .rg-amt .td-ann { text-align:center; white-space:normal; font-size:0.78rem; font-weight:500; color:var(--n500); margin-top:3px; }
+  .rg-totlab { display:flex; align-items:center; padding:16px 4px; border-top:2px solid var(--n300); font-size:0.75rem; font-weight:700; color:var(--n700); text-transform:uppercase; letter-spacing:0.1em; }
+  .rg-tot { text-align:center; padding:16px 6px; border:1.5px solid; border-top-width:2px; border-radius:0 0 12px 12px; display:flex; flex-direction:column; justify-content:center; }
+  .rg-tot .total-amount { font-size:1.35rem; font-weight:700; line-height:1.2; white-space:nowrap; }
+  .rg-tot .total-annuel { font-size:0.8rem; font-weight:600; color:var(--n500); margin-top:4px; }
+  .rg-head.o100, .rg-tot.o100 { background:var(--n50); border-color:var(--n300); }
+  .rg-head.o100 .rg-tag { color:var(--n500); } .rg-head.o100 .rg-name, .rg-tot.o100 .total-amount { color:var(--n700); }
+  .rg-amt.c100, .rg-amt.muted { background:#FAFAFC; border-color:var(--n300); border-top-color:#ECECF0; color:var(--n700); }
+  .rg-amt.muted { color:var(--n300); font-weight:400; }
+  .rg-head.o200, .rg-tot.o200 { background:var(--blue-pale); border-color:var(--blue-light); }
+  .rg-head.o200 .rg-tag { color:var(--blue-mid); } .rg-head.o200 .rg-name, .rg-tot.o200 .total-amount { color:var(--blue-dark); }
+  .rg-amt.c200 { background:#F6F8FD; border-color:var(--blue-light); border-top-color:#E2E8F5; color:var(--blue); }
+  .rg-head.o300, .rg-tot.o300 { background:var(--fuchsia-pale); border-color:var(--fuchsia-light); }
+  .rg-head.o300 .rg-tag { color:var(--fuchsia); } .rg-head.o300 .rg-name, .rg-tot.o300 .total-amount { color:var(--fuchsia-dark); }
+  .rg-amt.c300 { background:#FDF5F9; border-color:var(--fuchsia-light); border-top-color:#F5E0EA; color:var(--fuchsia); }
+  @media print { .rg-head, .rg-amt, .rg-tot { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+  /* Téléphone : le nom du bénéficiaire passe au-dessus de ses montants, chaque montant reste sous sa formule */
+  @media(max-width:600px){
+    .rgrid { grid-template-columns:repeat(var(--n),minmax(0,1fr)); column-gap:6px; }
+    .rg-headlab { display:none; }
+    .rg-head { border-bottom:1.5px solid; border-radius:10px; padding:10px 4px; }
+    .rg-head .rg-tag { display:none; }
+    .rg-opt { display:block; font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:1px; }
+    .rg-name { font-size:1.05rem; margin-top:0; }
+    .rg-ben { grid-column:1 / -1; padding:16px 2px 6px; border-top:none; }
+    .rg-amt { border:1.5px solid; border-radius:10px; padding:10px 2px; font-size:0.9rem; }
+    .rg-amt .td-ann { font-size:0.68rem; white-space:nowrap; letter-spacing:-0.01em; }
+    .rg-totlab { grid-column:1 / -1; padding:14px 2px 8px; margin-top:14px; }
+    .rg-tot { border-top-width:1.5px; border-radius:10px; padding:12px 2px; }
+    .rg-tot .total-amount { font-size:1.05rem; }
+    .rg-tot .total-annuel { font-size:0.68rem; white-space:nowrap; letter-spacing:-0.01em; }
+    .rg-tot .total-amount { letter-spacing:-0.01em; }
+  }
+  /* Très petits écrans : montants plus compacts, « / an » peut passer à la ligne */
+  @media(max-width:380px){
+    .rgrid { column-gap:4px; }
+    .rg-amt { font-size:0.8rem; padding:9px 1px; }
+    .rg-amt .td-ann, .rg-tot .total-annuel { white-space:normal; font-size:0.64rem; }
+    .rg-tot .total-amount { font-size:0.9rem; }
+    .rg-name { font-size:0.95rem; }
+  }
 </style>
 </head>
 <body>
@@ -279,34 +330,15 @@ const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/
       <span id="warnText"></span>
     </div>
 
-    <div class="options-row" id="optionsRow">
-      <div class="opt-pill opt200"><div class="opt-tag">Formule</div><div class="opt-name">Option 200 %</div></div>
-      <div class="opt-pill opt300"><div class="opt-tag">Formule</div><div class="opt-name">Option 300 %</div></div>
-    </div>
-
-    <table class="result-table" id="resultTable">
-      <thead>
-        <tr>
-          <th style="text-align:left">Bénéficiaire</th>
-          <th>Option 200 %</th>
-          <th>Option 300 %</th>
-        </tr>
-      </thead>
-      <tbody id="resultRows"></tbody>
-    </table>
-
-    <div class="total-row" id="totalRow">
-      <div class="total-block total-label-block"><span>Total foyer</span></div>
-      <div class="total-block total200">
-        <div class="total-tag">Option 200 %</div>
-        <div class="total-amount" id="tot200">—</div>
-        <div class="total-annuel" id="tot200ann" style="display:none">—</div>
-      </div>
-      <div class="total-block total300">
-        <div class="total-tag">Option 300 %</div>
-        <div class="total-amount" id="tot300">—</div>
-        <div class="total-annuel" id="tot300ann" style="display:none">—</div>
-      </div>
+    <!-- Tableau des cotisations : une colonne par formule, du titre jusqu'au total (grille responsive) -->
+    <div class="rgrid" id="resultTable" role="table" aria-label="Détail des cotisations par formule" style="--n:2">
+      <div class="rg-headlab" role="columnheader">Bénéficiaire</div>
+      <div class="rg-head o200" role="columnheader"><div class="rg-tag">Formule</div><div class="rg-name"><span class="rg-opt">Option </span>200&nbsp;%</div></div>
+      <div class="rg-head o300" role="columnheader"><div class="rg-tag">Formule</div><div class="rg-name"><span class="rg-opt">Option </span>300&nbsp;%</div></div>
+      <div id="resultRows" class="rg-body" role="rowgroup"></div>
+      <div class="rg-totlab" role="rowheader">Total foyer</div>
+      <div class="rg-tot o200" role="cell"><div class="total-amount" id="tot200">—</div><div class="total-annuel" id="tot200ann" style="display:none">—</div></div>
+      <div class="rg-tot o300" role="cell"><div class="total-amount" id="tot300">—</div><div class="total-annuel" id="tot300ann" style="display:none">—</div></div>
     </div>
 
     <p class="result-note" id="resultNote"></p>
@@ -511,8 +543,8 @@ function calc() {
   if (!hasTarifs) {
     warnBanner.style.display='flex';
     document.getElementById('warnText').textContent=`Les tarifs ${annee} ne sont pas encore disponibles. Merci de contacter PRAGA Assurances.`;
-    optionsRow.style.display='none'; resultTable.style.display='none';
-    totalRow.style.display='none'; actionsBar.style.display='none';
+    resultTable.style.display='none';
+    actionsBar.style.display='none';
     document.getElementById('tot200').textContent='—';
     document.getElementById('tot300').textContent='—';
     document.getElementById('tot200ann').style.display='none';
@@ -520,8 +552,8 @@ function calc() {
     noteEl.textContent=''; return;
   }
 
-  optionsRow.style.display='grid'; resultTable.style.display='table';
-  totalRow.style.display='grid'; actionsBar.style.display='flex';
+  resultTable.style.display='grid';
+  actionsBar.style.display='flex';
 
   prorataBanner.style.display = 'flex';
 
@@ -545,14 +577,14 @@ if (isProrata) {
     const c300 = a300!==null ? a300*coef : null;
     if(c200!==null) tot200+=c200;
     if(c300!==null) tot300+=c300;
-    const tr = document.createElement('tr');
+    const tr = document.createElement('div'); tr.className = 'rg-row'; tr.setAttribute('role','row');
     const ann200cell = isProrata && a200!==null ? `<div class="td-ann">${fmt(a200)} / an</div>` : '';
     const ann300cell = isProrata && a300!==null ? `<div class="td-ann">${fmt(a300)} / an</div>` : '';
     const meta = label === `${ageDiff} ans` ? label : `${ageDiff} ans — ${label}`;
     tr.innerHTML=`
-      <td><div class="td-name">${b.qualite}</div><div class="td-meta">${meta}</div></td>
-      <td class="td-amt c200">${fmt(c200)}${ann200cell}</td>
-      <td class="td-amt c300">${fmt(c300)}${ann300cell}</td>`;
+      <div class="rg-ben" role="rowheader"><div class="td-name">${b.qualite}</div><div class="td-meta">${meta}</div></div>
+      <div role="cell" class="rg-amt c200">${fmt(c200)}${ann200cell}</div>
+      <div role="cell" class="rg-amt c300">${fmt(c300)}${ann300cell}</div>`;
     tbody.appendChild(tr);
   });
 
