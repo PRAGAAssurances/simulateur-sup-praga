@@ -8,46 +8,20 @@
 <!-- Police Raleway hébergée par PRAGA (dépôt notices-et-simulateurs/fonts) : aucun appel aux serveurs de Google -->
 <link rel="preload" href="https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;font-display:swap;src:url("https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2") format("woff2");}</style>
+<!-- Tarifs : fichier unique partagé par tous les simulateurs (dépôt notices-et-simulateurs/tarifs) -->
+<script src="https://pragaassurances.github.io/notices-et-simulateurs/tarifs/tarifs-praga.js"></script>
 <script>
-// Tarification 2026 : par tranche d'âge (10 tranches, cf. TRANCHES ci-dessous)
-const PRAGA_TARIFS_TRANCHE = {
-  2026: [
-    [  195.62,       441.27   ],
-    [  218.45,    469.84  ],
-    [  250.16,    634.22  ],
-    [  280.60,     692.92  ],
-    [  365.57,    915.99   ],
-    [  404.90,      971.76  ],
-    [  409.97,      984.97  ],
-    [  440.41,   1040.74  ],
-    [  484.80,   1073.02  ],
-    [  538.07,   1130.27  ],
-  ],
-};
-
-// Tarification à compter du 01/01/2027 : par âge individuel (nouveau mode de calcul)
-const PRAGA_TARIFS_AGE = {
-  2027: {
-    enfant: [ 211.32, 475.68 ], // Enfant à charge jusqu'à 21 ans
-    parAge: {
-      21: [221.52, 488.64], 22: [225.12, 493.08], 23: [228.72, 497.52], 24: [232.32, 501.96], 25: [235.92, 507.48],
-      26: [239.28, 523.2], 27: [242.52, 539.4], 28: [246.0, 556.08], 29: [249.36, 573.36], 30: [252.96, 591.12],
-      31: [256.44, 609.48], 32: [260.04, 628.32], 33: [263.64, 647.76], 34: [267.36, 667.92], 35: [270.12, 684.96],
-      36: [273.36, 691.08], 37: [276.72, 697.32], 38: [279.96, 703.56], 39: [283.32, 709.92], 40: [286.8, 716.28],
-      41: [290.16, 722.76], 42: [293.64, 729.24], 43: [297.24, 735.84], 44: [300.84, 742.44], 45: [303.0, 748.32],
-      46: [311.28, 770.04], 47: [319.68, 792.36], 48: [328.2, 815.4], 49: [337.08, 839.04], 50: [346.2, 863.4],
-      51: [355.56, 888.36], 52: [365.16, 914.16], 53: [375.0, 940.68], 54: [385.2, 967.92], 55: [394.8, 989.28],
-      56: [400.8, 998.16], 57: [406.8, 1007.16], 58: [412.8, 1016.28], 59: [419.04, 1025.4], 60: [425.28, 1034.64],
-      61: [431.76, 1043.88], 62: [437.28, 1049.52], 63: [438.36, 1052.64], 64: [439.44, 1055.76], 65: [440.52, 1059.0],
-      66: [441.72, 1062.12], 67: [442.8, 1063.8], 68: [449.4, 1076.52], 69: [456.12, 1089.48], 70: [462.96, 1102.56],
-      71: [469.92, 1115.76], 72: [475.68, 1124.04], 73: [487.56, 1130.76], 74: [499.68, 1137.48], 75: [512.16, 1144.32],
-      76: [525.0, 1151.16], 77: [523.56, 1158.84], 78: [529.32, 1165.8], 79: [535.2, 1172.76], 80: [541.08, 1179.84],
-      81: [546.96, 1186.92], 82: [553.08, 1194.0], 83: [559.08, 1201.2], 84: [565.2, 1208.4], 85: [571.44, 1215.72],
-      86: [581.16, 1220.64], 87: [592.8, 1245.12], 88: [599.28, 1269.96], 89: [605.88, 1295.4],
-    },
-    plus90: [ 612.48, 1321.32 ], // 90 ans et plus
-  },
-};
+// Si le fichier de tarifs n'a pas pu être chargé : message clair, aucun calcul
+if (!window.PRAGA_TARIFS) document.addEventListener('DOMContentLoaded', () => {
+  const d = document.createElement('div');
+  d.setAttribute('role', 'alert');
+  d.style.cssText = 'margin:1rem auto;max-width:900px;padding:14px 18px;border-radius:12px;background:#FAEAF2;color:#9E1F5C;border:1px solid #F0C0D8;font-weight:600;line-height:1.5;';
+  d.textContent = "Les tarifs n'ont pas pu être chargés. Merci de recharger la page dans quelques instants ou de contacter PRAGA Assurances.";
+  (document.querySelector('main') || document.body).prepend(d);
+});
+const _TS = (window.PRAGA_TARIFS && window.PRAGA_TARIFS.supPraga) || {};
+const PRAGA_TARIFS_TRANCHE = _TS.parTranche || {};   // jusqu'en 2026 : par tranche d'âge
+const PRAGA_TARIFS_AGE     = _TS.parAge     || {};   // à compter de 2027 : par âge
 // Tableau de garanties hébergé dans le dossier « documents » du dépôt notices-et-simulateurs
 const PDF_GARANTIES = "https://pragaassurances.github.io/notices-et-simulateurs/documents/Garanties_SUP-PRAGA.pdf";
 </script>
